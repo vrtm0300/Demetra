@@ -3,7 +3,7 @@
 @font-face{font-family:"Karla";font-style:italic;font-weight:400;font-display:swap;src:url(font/Karla-400i.woff2) format("woff2")}
 :root{
   --carta:#F1EADC;--lino:#E7DCC7;--argilla:#D3C1A0;--filetto:#CBBB9C;
-  --inchiostro:#29251E;--inchiostro-2:#5A5245;--salvia:#6B7651;
+  --inchiostro:#29251E;--inchiostro-2:#5A5245;--salvia:#56603F;
   --bosco:#33502A;--bosco-h:#44663A;--notte:#1D2919;--crema:#F3EDDF;
   --hero:#211F21;
   --serif:"Young Serif",Georgia,serif;--sans:"Karla",system-ui,sans-serif;
@@ -48,8 +48,8 @@ p{margin:0 0 1em}
 .marchio{display:flex;align-items:center;gap:10px;text-decoration:none}
 .marchio>img{height:56px;width:auto}
 .marchio .scritte{display:grid;gap:2px}
-.marchio .scritte img{height:34px;width:auto}
-.marchio small{white-space:nowrap;font:700 .64rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--salvia);padding-left:3px}
+.marchio .scritte img{height:40px;width:auto}
+.marchio small{white-space:nowrap;font:700 .72rem/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#3F4A2C;padding-left:3px;margin-top:2px}
 .menu{display:flex;align-items:center;gap:30px}
 .menu a{color:var(--inchiostro);text-decoration:none;font-weight:500;font-size:1rem}
 .menu a:hover,.menu a[aria-current]{color:var(--bosco)}
@@ -216,7 +216,7 @@ a.scheda{display:block;text-decoration:none;color:inherit}
 .piede a{color:#E7E0CF;text-decoration:none}
 .piede a:hover{color:#fff;text-decoration:underline}
 .colonne{display:grid;grid-template-columns:1.4fr 1fr 1.2fr 1.2fr;gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(243,237,223,.16)}
-.colonne h4{font:700 .74rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#AEB98F;margin:0 0 14px}
+.colonne h2.tit{font:700 .74rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#AEB98F;margin:0 0 14px}
 .colonne ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .piede .motto{font-family:var(--serif);font-size:1.3rem;color:var(--crema);margin:0 0 12px}
 .piede .legale{font-size:.85rem;line-height:1.75;margin:0}
@@ -225,9 +225,105 @@ a.scheda{display:block;text-decoration:none;color:inherit}
 @media (max-width:860px){.colonne{grid-template-columns:1fr 1fr}.colonne>div:first-child{grid-column:span 2}}
 @media (max-width:520px){.colonne{grid-template-columns:1fr;gap:32px}.colonne>div:first-child{grid-column:auto}}
 
+/* accessibilità */
+.salta{position:absolute;left:12px;top:-60px;z-index:50;background:var(--notte);color:var(--crema);padding:10px 16px;text-decoration:none}
+.salta:focus{top:12px;color:var(--crema)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--bosco);outline-offset:3px}
+.hero :focus-visible,.notte :focus-visible,.piede :focus-visible,.fascia :focus-visible{outline-color:var(--crema)}
+@media (max-width:420px){.marchio>img{height:46px}.marchio .scritte img{height:32px}.marchio small{font-size:.6rem;letter-spacing:.12em}.prenota-mob{padding:10px 12px}.apri{padding:9px 11px}}
+
 /* testi legali */
 .legale-pag{padding:56px 24px 88px}
 .legale-pag h1{font-size:2.3rem}
 .legale-pag h2{font-size:1.35rem;margin-top:1.6em}
 .legale-pag p{color:var(--inchiostro-2)}
 @media (max-width:640px){.sez{padding:68px 0}body{font-size:17px}}
+
+/* camere v3: elenco a sinistra, richiesta fissa a destra */
+.camere-apertura img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.camere-corpo{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.95fr);gap:56px;align-items:start;padding-top:8px;padding-bottom:88px}
+.camere-corpo .colonna-modulo{position:sticky;top:96px}
+.elenco-camere .camera{display:block;padding:0 0 56px;margin:0 0 56px;border-bottom:1px solid var(--filetto)}
+.elenco-camere .camera:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.camera .galleria{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-bottom:22px;height:clamp(300px,30vw,400px);grid-template-rows:minmax(0,1fr)}
+.camera .galleria .princ{grid-column:auto;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;min-height:0}
+.camera .mini{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:10px;min-height:0;height:100%}
+.camera .mini img{width:100%;height:100%;object-fit:cover;min-height:0;aspect-ratio:auto;grid-column:auto}
+.camera h3{font-size:1.6rem;margin-bottom:.25em}
+.camera p.dati{display:block;font-size:.95rem;color:var(--salvia);font-weight:700;margin:0 0 .8em;border:0;padding:0}
+.camera .testo-camera>p:not(.dati){color:var(--inchiostro-2);max-width:34em}
+.camera .btn{margin-top:6px}
+.condizioni{margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--filetto);display:grid;gap:8px;font-size:.93rem}
+.condizioni div{display:grid;grid-template-columns:110px 1fr;gap:10px}
+.condizioni dt{font-weight:700;color:var(--inchiostro)}
+.condizioni dd{margin:0;color:var(--inchiostro-2)}
+.modulo .nota{font-size:.88rem;color:var(--inchiostro-2);margin:14px 0 0}
+.paga{margin-top:18px;padding-top:16px;border-top:1px solid var(--filetto)}
+.paga b{display:block}.paga p{font-size:.93rem;color:var(--inchiostro-2);margin:2px 0 10px}
+.paga .btn{width:100%;margin:0}
+.incluso{align-items:start}
+.lista{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:0}
+.lista li{padding:10px 0;border-bottom:1px solid var(--filetto)}
+.incluso .nota{font-size:.93rem;color:var(--inchiostro-2)}
+.incluso .bagni{grid-template-columns:1fr 1fr}
+@media (max-width:900px){.camere-corpo{grid-template-columns:1fr;gap:48px}.camere-corpo .colonna-modulo{position:static}}
+@media (max-width:520px){.camera .galleria{grid-template-columns:1fr;height:auto;grid-template-rows:auto}.camera .mini{height:auto}.camera .galleria .princ{aspect-ratio:4/3}.camera .mini{grid-template-rows:none;grid-template-columns:1fr 1fr}.camera .mini img{aspect-ratio:1}.condizioni div{grid-template-columns:96px 1fr}}
+.camera p.prezzo{margin:0 0 .7em;font-size:1rem;color:var(--inchiostro)}
+.camera p.prezzo b{font-family:var(--serif);font-weight:400;font-size:1.35rem}
+
+.labs:has(.senza-foto){grid-template-columns:repeat(2,1fr)!important;gap:28px!important}.lab.senza-foto{display:block!important}.lab.senza-foto .corpo{padding:32px}@media (max-width:900px){.labs:has(.senza-foto){grid-template-columns:1fr!important}}
+/* ===== Proposta grafica B: meno "modello", più documento. Si aggiunge in coda a stile.css con --variante-b ===== */
+body.vb{background-image:none}
+.vb .sez.lino,.vb .sez.notte,.vb .modulo,.vb .contatto,.vb .piede{background-image:none}
+/* niente occhielli sopra ogni titolo, tranne in apertura di home */
+.vb .sez .occhio,.vb .apertura .occhio,.vb .prenota-top .occhio,.vb .fascia .occhio{display:none}
+/* foto senza blocco colorato sfalsato */
+.vb .strato{margin:0}.vb .strato::before{display:none}
+/* hero: foto vera del posto a tutta larghezza, testo sotto in due colonne */
+.vb .hero{background:var(--carta);color:var(--inchiostro)}
+.vb .hero .wrap{grid-template-columns:1fr;min-height:0}
+.vb .hero .foto{order:-1;height:min(64vh,620px);margin:0 -24px}
+@media (min-width:1208px){.vb .hero .foto{margin:0 calc((1160px - 100vw)/2 - 24px)}}
+.vb .hero .foto img{-webkit-mask-image:none;mask-image:none;object-position:center 60%}
+.vb .hero .testo{display:grid;grid-template-columns:1.15fr 1fr;grid-template-areas:"o o" "h l" "h a";column-gap:64px;padding:44px 0 72px;margin:0}
+.vb .hero .occhio{grid-area:o;color:var(--salvia)}
+.vb .hero h1{grid-area:h;color:var(--inchiostro);margin:0}
+.vb .hero .lead{grid-area:l;color:var(--inchiostro-2);margin:0}
+.vb .hero .azioni{grid-area:a;margin-top:22px}
+.vb .hero .btn-chiaro{background:var(--bosco);color:var(--crema)}
+.vb .hero .btn-trasp{border-color:var(--inchiostro);color:var(--inchiostro)}
+@media (max-width:860px){.vb .hero .foto{height:min(80vw,380px)}.vb .hero .testo{grid-template-columns:1fr;grid-template-areas:"o" "h" "l" "a";padding:28px 0 56px}.vb .hero h1{margin-bottom:.5em}}
+/* tre attività: una grande, due piccole */
+@media (min-width:861px){
+ .vb .tre{grid-template-columns:1.45fr 1fr;grid-template-rows:auto 1fr;gap:40px 48px;align-items:start}
+ .vb .tre .scheda:first-child{grid-row:span 2}
+ .vb .tre .scheda:first-child .ritaglio{aspect-ratio:4/5}
+ .vb .tre .scheda:not(:first-child){display:grid;grid-template-columns:200px 1fr;column-gap:24px;align-content:start}
+ .vb .tre .scheda:not(:first-child) .ritaglio{grid-row:span 3;aspect-ratio:1;margin:0}
+ .vb .tre .scheda:not(:first-child) h3{font-size:1.15rem}
+}
+/* acquisto: righe, non riquadri */
+.vb .compra{border:0;background:none;gap:36px}
+.vb .compra div{border:0;border-top:1px solid var(--filetto);padding:18px 0 0}
+/* camere: dati come testo, non come etichette */
+.vb .dati{gap:4px 0}
+.vb .dati li{border:0;background:none;padding:0;font-weight:400;font-size:.95rem;color:var(--inchiostro-2)}
+.vb .dati li+li::before{content:"·";margin:0 9px}
+/* condizioni: elenco, non riquadri con numeri grandi */
+.vb .regole{grid-template-columns:1fr;gap:0;max-width:760px}
+.vb .regole div{display:grid;grid-template-columns:150px 1fr;align-items:baseline;border-top:1px solid rgba(243,237,223,.18);padding:14px 0}
+.vb .regole b{font-size:1.25rem;margin:0}
+/* laboratori: elenco a righe alternate invece di tre schede uguali */
+.vb .labs{grid-template-columns:1fr;gap:64px}
+.vb .lab{background:none;border:0;display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+.vb .lab:nth-child(2) .ritaglio{order:2}
+.vb .lab .corpo{padding:0}
+.vb .lab h3{font-size:1.6rem}
+@media (max-width:860px){.vb .lab{grid-template-columns:1fr;gap:20px}.vb .lab:nth-child(2) .ritaglio{order:0}}
+/* come si prenota: niente numeri 1-2-3 */
+.vb .passi{grid-template-columns:1fr;gap:0;max-width:760px}
+.vb .passi div{display:grid;grid-template-columns:200px 1fr;align-items:baseline;padding:14px 0}
+.vb .passi div::before{display:none}
+.vb .passi h3{font-size:1.15rem;margin:0}
+@media (max-width:640px){.vb .regole div,.vb .passi div{grid-template-columns:1fr}}
